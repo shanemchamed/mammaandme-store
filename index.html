@@ -90,10 +90,10 @@
         <button onclick="switchView('orders')" class="hover:text-white underline-offset-2 hover:underline transition">Track Order</button>
         <span class="text-rosewood-600">|</span>
         <button id="top-auth-btn" onclick="openAuthModal('login')" class="hover:text-white underline-offset-2 hover:underline transition font-medium">Sign in / Register</button>
-        <span class="text-rosewood-600">|</span>
-        <button onclick="switchView('admin')" class="flex items-center gap-1.5 bg-rosewood-900/80 hover:bg-rosewood-900 text-blush-100 px-2.5 py-0.5 rounded-full border border-dusty-400/30 transition font-medium">
+        <span id="top-admin-divider" class="hidden text-rosewood-600">|</span>
+        <button id="top-admin-btn" onclick="switchView('admin')" class="hidden items-center gap-1.5 bg-rosewood-900/80 hover:bg-rosewood-900 text-blush-100 px-2.5 py-0.5 rounded-full border border-dusty-400/30 transition font-medium">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>Admin Mode</span>
+          <span>Admin Dashboard</span>
         </button>
       </div>
     </div>
@@ -152,16 +152,16 @@
         <div class="order-2 lg:order-3 flex items-center gap-2 sm:gap-4">
           <!-- WhatsApp / Email Info (Desktop) -->
           <div class="hidden xl:flex items-center gap-4 text-xs border-r border-blush-200 pr-4">
-            <div class="flex items-center gap-2">
+            <a href="https://wa.me/916282637881" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:opacity-80 transition">
               <div class="w-8 h-8 rounded-full bg-blush-100 text-rosewood-700 flex items-center justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
               </div>
               <div>
                 <p class="text-stone-400">Order on WhatsApp</p>
-                <p class="font-semibold text-stone-700">+91 98470 12345</p>
+                <p class="font-semibold text-stone-700">+91 62826 37881</p>
               </div>
-            </div>
-            <div class="flex items-center gap-2">
+            </a>
+            <a href="mailto:care@mammaandme.co" class="flex items-center gap-2 hover:opacity-80 transition">
               <div class="w-8 h-8 rounded-full bg-blush-100 text-rosewood-700 flex items-center justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               </div>
@@ -169,13 +169,14 @@
                 <p class="text-stone-400">Care Support</p>
                 <p class="font-semibold text-stone-700">care@mammaandme.co</p>
               </div>
-            </div>
+            </a>
           </div>
 
-          <!-- Admin Toggle Button -->
+          <!-- Admin Toggle Button (Shown only when admin@mammaandme.co is signed in) -->
           <button 
+            id="header-admin-btn"
             onclick="switchView('admin')" 
-            class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blush-100 hover:bg-blush-200 text-rosewood-800 text-xs font-semibold border border-blush-300 transition"
+            class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-blush-100 hover:bg-blush-200 text-rosewood-800 text-xs font-semibold border border-blush-300 transition"
             title="Open Admin Dashboard to manage Orders, Categories & Products">
             <svg class="w-4 h-4 text-rosewood-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
             <span class="hidden sm:inline">Admin</span>
@@ -202,9 +203,17 @@
                 <p id="dropdown-user-fullname" class="text-xs font-bold text-rosewood-900 truncate">Priya Nair</p>
                 <p id="dropdown-user-email" class="text-[11px] text-stone-400 truncate">priya@example.com</p>
               </div>
+              <button id="dropdown-admin-link" onclick="toggleAccountDropdown(false); switchView('admin')" class="hidden w-full text-left px-4 py-2.5 text-xs font-bold text-rosewood-800 bg-blush-50 hover:bg-blush-100 flex items-center gap-2 border-b border-blush-100">
+                <span>🛠️</span>
+                <span>Admin Store Manager</span>
+              </button>
               <button onclick="toggleAccountDropdown(false); switchView('orders')" class="w-full text-left px-4 py-2.5 text-xs font-medium text-stone-700 hover:bg-blush-50 hover:text-rosewood-800 flex items-center gap-2">
                 <span>📦</span>
                 <span>My Orders & Tracking</span>
+              </button>
+              <button onclick="toggleAccountDropdown(false); switchView('addresses')" class="w-full text-left px-4 py-2.5 text-xs font-medium text-stone-700 hover:bg-blush-50 hover:text-rosewood-800 flex items-center gap-2">
+                <span>📍</span>
+                <span>Saved Addresses</span>
               </button>
               <button onclick="toggleAccountDropdown(false); toggleDrawer('wishlist', true)" class="w-full text-left px-4 py-2.5 text-xs font-medium text-stone-700 hover:bg-blush-50 hover:text-rosewood-800 flex items-center gap-2">
                 <span>♥</span>
@@ -344,14 +353,13 @@
             </h2>
             <p class="text-stone-600 text-sm sm:text-base max-w-md mb-7 leading-relaxed">
               Made with mother's love. Breathable organic cotton sleepsuits, rompers & onesies tailored gently for babies from <strong>0 months to 24 months</strong>.
-            <div class="border-t border-blush-100 mt-1 pt-1">
-              <button onclick="toggleAccountDropdown(false); switchView('addresses')" class="w-full text-left px-4 py-2.5 text-xs font-medium text-stone-700 hover:bg-blush-50 hover:text-rosewood-800 flex items-center gap-2">
-                <span>📍</span>
-                <span>Saved Addresses</span>
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="openCatalogWithFilter('All', null)" class="px-6 py-3.5 rounded-2xl bg-rosewood-700 hover:bg-rosewood-800 text-white font-semibold text-sm shadow-md transition">
+                Shop Collection →
               </button>
-              <button onclick="logoutUser()" class="w-full text-left px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2">
-                <span>🚪</span>
-                <span>Sign Out</span>
+              <button onclick="openCatalogWithFilter('All', '0 months (Newborn)')" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-blush-50 text-rosewood-800 border border-dusty-300 font-semibold text-sm transition">
+                Newborn Area (0m)
               </button>
             </div>
           </div>
@@ -405,7 +413,7 @@
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-rosewood-900">Shop by category</h2>
           <p class="text-sm text-stone-500 mt-0.5">Gentle fabrics curated for delicate skin</p>
         </div>
-        <button onclick="switchView('admin')" class="text-xs font-semibold bg-blush-100 text-rosewood-800 px-3 py-1.5 rounded-xl border border-blush-300 hover:bg-blush-200 transition">
+        <button id="home-add-cat-btn" onclick="switchView('admin')" class="hidden text-xs font-semibold bg-blush-100 text-rosewood-800 px-3 py-1.5 rounded-xl border border-blush-300 hover:bg-blush-200 transition">
           + Add New Category
         </button>
       </div>
@@ -493,12 +501,12 @@
           <div class="bg-white p-5 rounded-2xl border border-blush-200 shadow-xs">
             <div class="text-amber-400 text-xs mb-2">★★★★★ <span class="text-emerald-700 font-semibold ml-1">Verified Buyer</span></div>
             <p class="text-xs text-stone-600 leading-relaxed mb-3">"The two-way zipper on the Blush Rose Sleepsuit makes 2 AM diaper changes effortless. Even after 15 washes the cotton feels buttery soft."</p>
-            <p class="text-xs font-bold text-rosewood-900">— Meera Krishnan, Kochi (Mom to 2m Aarav)</p>
+            <p class="text-xs font-bold text-rosewood-900">— Meera Krishnan, Kozhikode (Mom to 2m Aarav)</p>
           </div>
           <div class="bg-white p-5 rounded-2xl border border-blush-200 shadow-xs">
             <div class="text-amber-400 text-xs mb-2">★★★★★ <span class="text-emerald-700 font-semibold ml-1">Verified Buyer</span></div>
             <p class="text-xs text-stone-600 leading-relaxed mb-3">"Ordered the 0–3m Hospital Coming-Home Set as a baby shower gift. The dusty rose packaging and fabric quality exceeded every expectation!"</p>
-            <p class="text-xs font-bold text-rosewood-900">— Sneha Menon, Bengaluru</p>
+            <p class="text-xs font-bold text-rosewood-900">— Sneha Menon, Kochi</p>
           </div>
         </div>
       </div>
@@ -612,7 +620,7 @@
         <div id="catalog-empty-state" class="hidden bg-white rounded-3xl border border-blush-200 p-12 text-center">
           <div class="w-16 h-16 rounded-full bg-blush-100 text-rosewood-700 flex items-center justify-center mx-auto mb-4 text-2xl">🧸</div>
           <h3 class="font-serif text-xl font-bold text-rosewood-900 mb-2">No matching baby outfits found</h3>
-          <p class="text-sm text-stone-500 max-w-md mx-auto mb-6">Try clearing your size or search filters, or add new outfits in the Admin Panel.</p>
+          <p class="text-sm text-stone-500 max-w-md mx-auto mb-6">Try clearing your size or search filters, or explore other categories.</p>
           <button onclick="clearAllFilters()" class="px-5 py-2.5 rounded-xl bg-rosewood-700 text-white text-sm font-semibold hover:bg-rosewood-800 transition">
             Show All Outfits
           </button>
@@ -707,7 +715,7 @@
       <div>
         <div class="flex items-center gap-2 mb-1">
           <span class="bg-white/20 text-blush-100 text-xs font-bold px-2.5 py-0.5 rounded-full">Store Manager</span>
-          <span class="text-blush-200 text-xs">mammaandme.co</span>
+          <span class="text-blush-200 text-xs">admin@mammaandme.co</span>
         </div>
         <h1 class="font-serif text-2xl sm:text-3xl font-bold">Admin Dashboard</h1>
         <p class="text-blush-100 text-sm mt-1">Manage customer orders & shipping status, add new clothing categories, and publish baby outfits.</p>
@@ -1028,14 +1036,15 @@
       <form id="auth-form-login" onsubmit="handleUserLogin(event)" class="p-6 space-y-4">
         <div>
           <label class="block text-xs font-semibold text-stone-700 mb-1">Email Address *</label>
-          <input type="email" id="login-email" required value="priya@example.com" placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm bg-blush-50 border border-blush-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dusty-400" />
+          <input type="email" id="login-email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm bg-blush-50 border border-blush-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dusty-400" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-stone-700 mb-1">Password *</label>
-          <input type="password" id="login-password" required value="123456" placeholder="••••••" class="w-full px-3.5 py-2.5 text-sm bg-blush-50 border border-blush-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dusty-400" />
+          <input type="password" id="login-password" required placeholder="••••••" class="w-full px-3.5 py-2.5 text-sm bg-blush-50 border border-blush-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dusty-400" />
         </div>
-        <div class="bg-blush-50 border border-blush-200 rounded-xl p-2.5 text-[11px] text-stone-500">
-          💡 Demo Account pre-filled: <strong>priya@example.com</strong> / <strong>123456</strong> (or switch to Register tab to create a new account).
+        <div class="bg-blush-50 border border-blush-200 rounded-xl p-2.5 text-[11px] text-stone-500 space-y-1">
+          <p>💡 <strong>Store Admin Login:</strong> <code>admin@mammaandme.co</code> / <code>admin123</code></p>
+          <p>🛍️ <strong>Customer Demo:</strong> <code>priya@example.com</code> / <code>123456</code></p>
         </div>
         <button type="submit" class="w-full py-3 rounded-2xl bg-rosewood-700 hover:bg-rosewood-800 text-white font-bold text-sm shadow-md transition">
           Sign In to My Account
@@ -1125,7 +1134,7 @@
             placeholder="Coupon code (try WELCOME)" 
             class="flex-1 px-3 py-2 text-xs bg-white border border-blush-300 rounded-xl uppercase focus:outline-none focus:ring-2 focus:ring-dusty-400"
           />
-          <button onclick="applyCartCoupon()" class="px-4 py-2 rounded-xl bg-rosewood-100 bg-blush-200 hover:bg-blush-300 text-rosewood-900 font-semibold text-xs transition">
+          <button onclick="applyCartCoupon()" class="px-4 py-2 rounded-xl bg-blush-200 hover:bg-blush-300 text-rosewood-900 font-semibold text-xs transition">
             Apply
           </button>
         </div>
@@ -1271,7 +1280,7 @@
         </div>
         <h3 class="font-serif text-3xl font-bold text-rosewood-900">Order Confirmed!</h3>
         <p class="text-sm text-stone-600 max-w-md mx-auto">
-          Thank you for shopping with <strong>mammaandme.co</strong>! Your baby's soft organic outfits are being packed with love.
+          Thank you for shopping with <strong>mammaandme.co</strong>! Your baby's soft organic outfits are being packed with love in Kozhikode.
         </p>
         <div class="bg-blush-50 border border-blush-200 rounded-2xl p-4 max-w-sm mx-auto text-left text-xs space-y-2">
           <div class="flex justify-between">
@@ -1338,19 +1347,19 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Mobile Number *</label>
-            <input type="tel" id="addr-phone" required placeholder="+91 98470 55443" class="w-full px-3.5 py-2 text-sm bg-blush-50 border border-blush-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dusty-400" />
+            <input type="tel" id="addr-phone" required placeholder="+91 62826 37881" class="w-full px-3.5 py-2 text-sm bg-blush-50 border border-blush-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dusty-400" />
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-stone-700 mb-1">House / Flat No., Building & Street *</label>
-          <input type="text" id="addr-street" required placeholder="e.g., 14 Rose Villa, Punkunnam" class="w-full px-3.5 py-2 text-sm bg-blush-50 border border-blush-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dusty-400" />
+          <input type="text" id="addr-street" required placeholder="e.g., 155, Thamarasseri, Kottaram Colony House" class="w-full px-3.5 py-2 text-sm bg-blush-50 border border-blush-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dusty-400" />
         </div>
 
         <div class="grid grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">City *</label>
-            <input type="text" id="addr-city" required placeholder="Thrissur" class="w-full px-3.5 py-2 text-sm bg-blush-50 border border-blush-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dusty-400" />
+            <input type="text" id="addr-city" required placeholder="Kozhikode" class="w-full px-3.5 py-2 text-sm bg-blush-50 border border-blush-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dusty-400" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">State *</label>
@@ -1358,7 +1367,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Pincode *</label>
-            <input type="text" id="addr-pincode" required maxlength="6" placeholder="680002" class="w-full px-3.5 py-2 text-sm bg-blush-50 border border-blush-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dusty-400" />
+            <input type="text" id="addr-pincode" required maxlength="6" placeholder="673573" class="w-full px-3.5 py-2 text-sm bg-blush-50 border border-blush-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dusty-400" />
           </div>
         </div>
 
@@ -1460,9 +1469,14 @@
     <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
       <div>
         <span class="font-serif text-2xl font-bold text-rosewood-800 block mb-2">mammaandme<span class="text-dusty-500">.co</span></span>
-        <p class="text-stone-500 text-xs leading-relaxed mb-4">
+        <p class="text-stone-500 text-xs leading-relaxed mb-3">
           Thoughtfully crafted, ultra-soft organic cotton clothing for newborns and babies from 0 to 24 months.
         </p>
+        <div class="text-[11px] text-stone-500 space-y-1 mb-4">
+          <p>📍 155, Thamarasseri, Kottaram Colony House, Kozhikode, Kerala</p>
+          <p>📞 <a href="tel:+916282637881" class="hover:text-rosewood-700 font-medium">+91 62826 37881</a> • ✉️ <a href="mailto:care@mammaandme.co" class="hover:text-rosewood-700 font-medium">care@mammaandme.co</a></p>
+          <p>📸 <a href="https://www.instagram.com/mammaandme.co/" target="_blank" rel="noopener noreferrer" class="text-rosewood-700 font-semibold hover:underline">@mammaandme.co on Instagram</a></p>
+        </div>
         <!-- Newsletter Box -->
         <form onsubmit="handleNewsletterSubmit(event)" class="flex gap-1.5">
           <input type="email" id="newsletter-email" required placeholder="Get 10% off your 1st order" class="flex-1 px-3 py-2 text-xs bg-blush-50 border border-blush-300 rounded-xl focus:outline-none" />
@@ -1488,17 +1502,18 @@
         </ul>
       </div>
       <div>
-        <h4 class="font-bold text-stone-800 mb-3 text-xs uppercase tracking-wider">Account & Policies</h4>
+        <h4 class="font-bold text-stone-800 mb-3 text-xs uppercase tracking-wider">Account & Connect</h4>
         <ul class="space-y-2 text-xs text-stone-500">
           <li><button onclick="switchView('orders')" class="hover:text-rosewood-700">My Orders & Live Tracking</button></li>
           <li><button onclick="switchView('addresses')" class="hover:text-rosewood-700">Saved Delivery Addresses</button></li>
-          <li><button onclick="switchView('admin')" class="text-rosewood-700 font-semibold hover:underline">Admin Dashboard</button></li>
+          <li><a href="https://wa.me/916282637881" target="_blank" rel="noopener noreferrer" class="hover:text-rosewood-700">WhatsApp Order Support</a></li>
+          <li><a href="https://www.instagram.com/mammaandme.co/" target="_blank" rel="noopener noreferrer" class="hover:text-rosewood-700">Instagram (@mammaandme.co)</a></li>
           <li><button onclick="showToast('7-Day Easy Size Exchange & Refund Policy active on all orders!')" class="hover:text-rosewood-700">7-Day Returns & Exchanges</button></li>
         </ul>
       </div>
     </div>
-    <div class="bg-blush-50 border-t border-blush-200 py-4 text-center text-xs text-stone-400">
-      © 2026 mammaandme.co — Made with love for little ones.
+    <div class="bg-blush-50 border-t border-blush-200 py-4 px-4 text-center text-xs text-stone-400">
+      © 2026 mammaandme.co • 155, Thamarasseri, Kottaram Colony House, Kozhikode, Kerala — Made with love for little ones.
     </div>
   </footer>
 
@@ -1506,14 +1521,17 @@
   <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
   <!-- ===================================================================== -->
   <script>
+    // Admin Email Constant (Only this account sees and accesses the Admin Dashboard)
+    const ADMIN_EMAIL = 'admin@mammaandme.co';
+
     // Storage Keys for Persistence
     const STORAGE_KEYS = {
-      USERS: 'mammaandme_users_v1',
-      CURRENT_USER: 'mammaandme_current_user_v1',
-      ORDERS: 'mammaandme_orders_v1',
-      ADDRESSES: 'mammaandme_addresses_v1',
-      CATEGORIES: 'mammaandme_categories_v1',
-      PRODUCTS: 'mammaandme_products_v1'
+      USERS: 'mammaandme_users_v2',
+      CURRENT_USER: 'mammaandme_current_user_v2',
+      ORDERS: 'mammaandme_orders_v2',
+      ADDRESSES: 'mammaandme_addresses_v2',
+      CATEGORIES: 'mammaandme_categories_v2',
+      PRODUCTS: 'mammaandme_products_v2'
     };
 
     // Order Progress Steps (In exact sequence requested)
@@ -1650,19 +1668,27 @@
       }
     ];
 
-    // Pre-seeded Demo Customer Account
+    // Pre-seeded Admin & Demo Customer Accounts
     const DEFAULT_USERS = [
+      {
+        id: 'user-admin',
+        name: 'Mamma & Me Admin',
+        email: 'admin@mammaandme.co',
+        phone: '+91 62826 37881',
+        address: '155, Thamarasseri, Kottaram Colony House, Kozhikode, Kerala',
+        password: 'admin123'
+      },
       {
         id: 'user-1',
         name: 'Priya Nair',
         email: 'priya@example.com',
         phone: '+91 98470 55443',
-        address: '14 Rose Villa, Punkunnam, Thrissur, Kerala 680002',
+        address: '14 Rose Villa, Beach Road, Kozhikode, Kerala 673001',
         password: '123456'
       }
     ];
 
-    // Pre-seeded Sample Customer Orders so Admin & Customer Tracking can be tested immediately
+    // Pre-seeded Sample Customer Orders
     const DEFAULT_ORDERS = [
       {
         id: '#MM-1001',
@@ -1670,7 +1696,7 @@
         customerName: 'Priya Nair',
         customerEmail: 'priya@example.com',
         customerPhone: '+91 98470 55443',
-        shippingAddress: '14 Rose Villa, Punkunnam, Thrissur, Kerala 680002',
+        shippingAddress: '14 Rose Villa, Beach Road, Kozhikode, Kerala 673001',
         paymentMethod: 'UPI / QR',
         status: 'In Transit',
         totalAmount: 917,
@@ -1703,23 +1729,23 @@
         label: 'Home',
         name: 'Priya Nair',
         phone: '+91 98470 55443',
-        street: '14 Rose Villa, Punkunnam',
-        city: 'Thrissur',
+        street: '14 Rose Villa, Beach Road',
+        city: 'Kozhikode',
         state: 'Kerala',
-        pincode: '680002',
+        pincode: '673001',
         isDefault: true
       },
       {
         id: 'addr-2',
-        userEmail: 'priya@example.com',
-        label: 'Grandparents',
-        name: 'Lakshmi Nair',
-        phone: '+91 94471 22334',
-        street: '22 Temple View Road, Palarivattom',
-        city: 'Kochi',
+        userEmail: 'admin@mammaandme.co',
+        label: 'Home',
+        name: 'Mamma & Me Boutique',
+        phone: '+91 62826 37881',
+        street: '155, Thamarasseri, Kottaram Colony House',
+        city: 'Kozhikode',
         state: 'Kerala',
-        pincode: '682025',
-        isDefault: false
+        pincode: '673573',
+        isDefault: true
       }
     ];
 
@@ -1752,6 +1778,11 @@
     let orders = loadFromStorage(STORAGE_KEYS.ORDERS, DEFAULT_ORDERS);
     let savedAddresses = loadFromStorage(STORAGE_KEYS.ADDRESSES, DEFAULT_ADDRESSES);
     let currentUser = loadFromStorage(STORAGE_KEYS.CURRENT_USER, null);
+
+    // Check if current logged-in user is the Store Admin
+    function isStoreAdmin() {
+      return currentUser && currentUser.email.toLowerCase() === ADMIN_EMAIL;
+    }
 
     // Application State
     let state = {
@@ -1795,6 +1826,13 @@
     // NAVIGATION & VIEW SWITCHING
     // =========================================================================
     function switchView(viewName) {
+      // Protect Admin Dashboard so only admin@mammaandme.co can open it
+      if (viewName === 'admin' && !isStoreAdmin()) {
+        showToast('Please sign in with admin@mammaandme.co to access the Store Manager.');
+        openAuthModal('login');
+        return;
+      }
+
       state.currentView = viewName;
       document.getElementById('view-home').classList.add('hidden');
       document.getElementById('view-catalog').classList.add('hidden');
@@ -1911,13 +1949,12 @@
     }
 
     // =========================================================================
-    // PRODUCT CARD COMPONENT (Matching Reference Image Layout)
+    // PRODUCT CARD COMPONENT
     // =========================================================================
     function createProductCardHTML(product) {
       const { finalPrice, discountAmount } = getPriceDetails(product);
       const isWishlisted = state.wishlist.includes(product.id);
       
-      // Ensure a default selected size for this product card
       if (!state.selectedCardSizes[product.id] || !product.sizes.includes(state.selectedCardSizes[product.id])) {
         state.selectedCardSizes[product.id] = product.sizes[0];
       }
@@ -2020,7 +2057,6 @@
     // RENDER CATALOG & FILTERING VIEW
     // =========================================================================
     function renderCatalog() {
-      // 1. Render Sidebar Categories with Live Counts
       const catList = document.getElementById('sidebar-category-list');
       const allCount = products.length;
       
@@ -2059,7 +2095,6 @@
       }).join('');
       catList.innerHTML = catHTML;
 
-      // 2. Render Sidebar Size Pills
       const sizeContainer = document.getElementById('sidebar-size-pills');
       sizeContainer.innerHTML = AGE_SIZES.map(size => {
         const isActive = state.selectedSize === size;
@@ -2078,7 +2113,6 @@
 
       document.getElementById('selected-size-badge').classList.toggle('hidden', !state.selectedSize);
 
-      // 3. Filter Products
       let filtered = [...products];
 
       if (state.selectedCategory && state.selectedCategory !== 'All') {
@@ -2096,7 +2130,6 @@
         );
       }
 
-      // 4. Sort Products
       const sortVal = document.getElementById('catalog-sort').value;
       if (sortVal === 'price-asc') {
         filtered.sort((a, b) => getPriceDetails(a).finalPrice - getPriceDetails(b).finalPrice);
@@ -2106,7 +2139,6 @@
         filtered.sort((a, b) => b.offerPercent - a.offerPercent);
       }
 
-      // 5. Update Breadcrumb, Counts & Active Pills
       document.getElementById('catalog-breadcrumb-title').textContent = 
         state.selectedCategory === 'All' ? 'All Baby Clothing' : state.selectedCategory;
       document.getElementById('catalog-showing-count').textContent = filtered.length;
@@ -2125,7 +2157,6 @@
       }
       pillsContainer.innerHTML = pillsHTML;
 
-      // 6. Render Grid or Empty State
       const grid = document.getElementById('catalog-products-grid');
       const emptyState = document.getElementById('catalog-empty-state');
 
@@ -2357,7 +2388,6 @@
         `;
       }).join('');
 
-      // Update Totals UI
       document.getElementById('cart-subtotal').textContent = `₹${totals.subtotal}`;
       
       const discountRow = document.getElementById('cart-discount-row');
@@ -2385,24 +2415,47 @@
       document.getElementById('header-cart-count').textContent = totals.totalItems;
       document.getElementById('header-cart-total').textContent = `₹${totals.finalAmount}`;
 
-      // Active (non-delivered) orders badge for Admin button
       const activeOrdersCount = orders.filter(o => o.status !== 'Delivered').length;
       document.getElementById('header-admin-order-badge').textContent = activeOrdersCount;
     }
 
     // =========================================================================
-    // USER REGISTRATION, LOGIN & ACCOUNT UI
+    // USER REGISTRATION, LOGIN & ADMIN ACCESS CONTROL
     // =========================================================================
     function updateAccountUI() {
       const topAuthBtn = document.getElementById('top-auth-btn');
       const greetingEl = document.getElementById('header-user-greeting');
       const nameEl = document.getElementById('header-user-name');
 
+      const adminMode = isStoreAdmin();
+      const topAdminBtn = document.getElementById('top-admin-btn');
+      const topAdminDiv = document.getElementById('top-admin-divider');
+      const headerAdminBtn = document.getElementById('header-admin-btn');
+      const dropdownAdminLink = document.getElementById('dropdown-admin-link');
+      const homeAddCatBtn = document.getElementById('home-add-cat-btn');
+
+      if (topAdminBtn) {
+        topAdminBtn.classList.toggle('hidden', !adminMode);
+        topAdminBtn.classList.toggle('flex', adminMode);
+      }
+      if (topAdminDiv) topAdminDiv.classList.toggle('hidden', !adminMode);
+      if (headerAdminBtn) {
+        headerAdminBtn.classList.toggle('hidden', !adminMode);
+        headerAdminBtn.classList.toggle('flex', adminMode);
+      }
+      if (dropdownAdminLink) {
+        dropdownAdminLink.classList.toggle('hidden', !adminMode);
+        dropdownAdminLink.classList.toggle('flex', adminMode);
+      }
+      if (homeAddCatBtn) {
+        homeAddCatBtn.classList.toggle('hidden', !adminMode);
+      }
+
       if (currentUser) {
         const firstName = currentUser.name.split(' ')[0];
-        topAuthBtn.textContent = `Hi, ${firstName} (My Orders)`;
-        topAuthBtn.onclick = () => switchView('orders');
-        greetingEl.textContent = 'Welcome back,';
+        topAuthBtn.textContent = adminMode ? `Admin (${firstName})` : `Hi, ${firstName} (My Orders)`;
+        topAuthBtn.onclick = () => switchView(adminMode ? 'admin' : 'orders');
+        greetingEl.textContent = adminMode ? 'Store Admin,' : 'Welcome back,';
         nameEl.textContent = firstName;
 
         document.getElementById('dropdown-user-fullname').textContent = currentUser.name;
@@ -2466,7 +2519,7 @@
 
       const matchedUser = users.find(u => u.email.toLowerCase() === email && u.password === password);
       if (!matchedUser) {
-        showToast('Invalid email or password. Try priya@example.com / 123456 or register a new account.');
+        showToast('Invalid email or password. Please check and try again.');
         return;
       }
 
@@ -2475,7 +2528,12 @@
       updateAccountUI();
       closeAuthModal();
       showToast(`Welcome back, ${currentUser.name}!`, 'success');
-      if (state.currentView === 'orders') renderCustomerOrders();
+
+      if (isStoreAdmin()) {
+        switchView('admin');
+      } else if (state.currentView === 'orders') {
+        renderCustomerOrders();
+      }
     }
 
     function handleUserRegister(e) {
@@ -2517,6 +2575,7 @@
       toggleAccountDropdown(false);
       updateAccountUI();
       showToast('You have been signed out.');
+      if (state.currentView === 'admin') resetToHome();
       if (state.currentView === 'orders') renderCustomerOrders();
     }
 
@@ -2542,7 +2601,6 @@
       document.getElementById('checkout-step-form').classList.remove('hidden');
       document.getElementById('checkout-step-success').classList.add('hidden');
       
-      // Auto-fill details & render Saved Addresses in Checkout
       const badgeEl = document.getElementById('checkout-user-badge');
       const savedBar = document.getElementById('checkout-saved-addresses-bar');
       const userAddresses = getUserAddresses();
@@ -2644,7 +2702,6 @@
           year: 'numeric'
         }) + ', ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 
-        // Build snapshot of ordered items
         const orderedItems = state.cart.map(item => {
           const p = products.find(prod => prod.id === item.productId);
           return {
@@ -2657,7 +2714,6 @@
           };
         });
 
-        // Save new order to global orders list
         const newOrder = {
           id: orderId,
           date: formattedDate,
@@ -2673,7 +2729,6 @@
 
         orders.unshift(newOrder);
 
-        // Save new address to Address Book if checkbox was checked
         const saveAddrCb = document.getElementById('checkout-save-address-cb');
         if (saveAddrCb && saveAddrCb.checked && shippingAddress) {
           const alreadyExists = savedAddresses.some(a =>
@@ -2794,7 +2849,6 @@
 
         return `
           <div class="bg-white rounded-3xl border border-blush-200 overflow-hidden shadow-xs">
-            <!-- Order Top Bar -->
             <div class="bg-blush-50 px-6 py-4 border-b border-blush-200 flex flex-wrap items-center justify-between gap-4">
               <div class="flex flex-wrap items-center gap-6 text-xs">
                 <div>
@@ -2820,7 +2874,6 @@
               </span>
             </div>
 
-            <!-- 5-Step Live Progress Bar -->
             <div class="px-6 py-6 bg-white border-b border-blush-100">
               <div class="flex items-center justify-between mb-3">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">Live Shipment Progress</h4>
@@ -2829,7 +2882,6 @@
                 </span>
               </div>
 
-              <!-- Progress Track -->
               <div class="relative pt-2 pb-1">
                 <div class="h-2 bg-blush-100 rounded-full overflow-hidden mb-4">
                   <div class="h-full bg-gradient-to-r from-dusty-400 to-rosewood-700 transition-all duration-500" style="width: ${progressPercent}%"></div>
@@ -2863,7 +2915,6 @@
               </div>
             </div>
 
-            <!-- Ordered Items & Shipping Address -->
             <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               <div class="lg:col-span-8 space-y-3">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-stone-400">Ordered Outfits (${order.items.length})</h4>
@@ -2921,7 +2972,6 @@
     function renderAdminOrders() {
       document.getElementById('admin-tab-orders-count').textContent = orders.length;
 
-      // Update KPI Cards
       const totalRevenue = orders.reduce((sum, o) => sum + o.totalAmount, 0);
       const packagingCount = orders.filter(o => o.status === 'Order Placed' || o.status === 'Packaging').length;
       const transitCount = orders.filter(o => o.status === 'In Transit' || o.status === 'Out for Delivery').length;
@@ -2967,7 +3017,6 @@
               </p>
             </div>
 
-            <!-- Admin Status Updater Controls -->
             <div class="bg-blush-50 p-3 rounded-2xl border border-blush-200 flex flex-col sm:flex-row sm:items-center gap-2.5">
               <label class="text-xs font-bold text-rosewood-900 whitespace-nowrap">Update Status:</label>
               <select 
@@ -2980,7 +3029,6 @@
             </div>
           </div>
 
-          <!-- Ordered Dresses Summary -->
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="flex flex-wrap gap-3">
               ${order.items.map(item => `
@@ -3000,7 +3048,6 @@
             </div>
           </div>
 
-          <!-- One-Click Quick Progress Pills -->
           <div class="pt-2 flex flex-wrap items-center gap-1.5">
             <span class="text-[11px] text-stone-400 mr-1">Quick Stage:</span>
             ${ORDER_STATUS_STEPS.map(st => `
@@ -3033,11 +3080,9 @@
     }
 
     function renderAdminPanel() {
-      // 1. Populate Category Dropdown in Product Form
       const catSelect = document.getElementById('admin-prod-category');
       catSelect.innerHTML = categories.map(c => `<option value="${c.name}">${c.icon} ${c.name}</option>`).join('');
 
-      // 2. Render Active Categories List
       const catListEl = document.getElementById('admin-categories-list');
       catListEl.innerHTML = categories.map(c => {
         const count = products.filter(p => p.category === c.name).length;
@@ -3049,7 +3094,6 @@
         `;
       }).join('');
 
-      // 3. Render Size Checkboxes
       const sizesBox = document.getElementById('admin-sizes-checkboxes');
       sizesBox.innerHTML = AGE_SIZES.map(sz => `
         <label class="flex items-center gap-2 bg-blush-50 hover:bg-blush-100 border border-blush-200 px-3 py-2 rounded-xl cursor-pointer text-xs font-medium text-stone-700">
@@ -3058,7 +3102,6 @@
         </label>
       `).join('');
 
-      // 4. Render Inventory Table
       document.getElementById('admin-inventory-count').textContent = products.length;
       const tbody = document.getElementById('admin-inventory-tbody');
       tbody.innerHTML = products.map(p => {
